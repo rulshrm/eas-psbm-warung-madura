@@ -33,3 +33,19 @@ pengiriman, pembayaran, riwayat pesanan, dan invoice.
 
 Konfigurasi lokal pembayaran dan rahasia API tidak disertakan dalam arsip;
 buat konfigurasi lokal sendiri sebelum mengaktifkan pembayaran.
+
+## Konfigurasi kunci API lokal
+
+Kunci API tidak disertakan dalam repo. Buat file konfigurasi lokal dari
+contohnya, lalu isi kunci milik kelompok:
+
+```powershell
+Copy-Item warung_madura_api\config\rajaongkir.local.example.php warung_madura_api\config\rajaongkir.local.php
+Copy-Item warung_madura_api\config\midtrans.local.example.php warung_madura_api\config\midtrans.local.php
+```
+
+Jika API dijalankan dari salinan di `C:\xampp\htdocs\warung_madura_api`,
+salin juga kedua file `*.local.php` tersebut ke folder `config` pada salinan
+di htdocs, karena server membaca konfigurasi dari folder yang dijalankan
+Apache. Tanpa `rajaongkir.local.php` di folder tersebut, pencarian ongkir
+gagal dengan pesan "API key RajaOngkir belum diatur di server".
