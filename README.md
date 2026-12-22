@@ -14,7 +14,11 @@ pengiriman, pembayaran, riwayat pesanan, dan invoice.
 2. Jalankan Apache dan MySQL melalui XAMPP. Salin atau tautkan folder
    `warung_madura_api` ke `C:\xampp\htdocs\warung_madura_api`.
 3. Buat database baru dengan mengimpor `migrations/000_warung_madura_core.sql`
-   melalui phpMyAdmin. Untuk memindahkan data dari database ATK lama, jalankan
+   melalui phpMyAdmin.
+   Untuk instalasi baru, lanjutkan dengan mengimpor
+   `migrations/003_orders_shipping.sql` agar tabel pesanan, quote ongkir,
+   dan pengiriman tersedia. Migrasi `001` hanya untuk database lama;
+   jangan menjalankannya setelah migrasi `003`. Untuk memindahkan data dari database ATK lama, jalankan
    `migrations/002_migrate_atk_database.sql`, cocokkan jumlah baris pada kedua
    database, lalu hapus database lama hanya setelah datanya terverifikasi.
    Konfigurasi koneksi database berada di
