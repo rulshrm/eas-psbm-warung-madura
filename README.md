@@ -1,0 +1,35 @@
+# Warung Madura
+
+> Tugas EAS mata kuliah **Pengembangan Sistem Berbasis Mobile** â€” aplikasi
+> e-commerce berbasis mobile dengan registrasi dan login (REST API), CRUD
+> barang, ongkos kirim RajaOngkir, pembayaran Midtrans, riwayat pembelian,
+> dan invoice.
+Aplikasi Flutter untuk katalog dan pemesanan kebutuhan harian Warung Madura.
+Fitur yang tersedia mencakup akun pelanggan, katalog produk, keranjang,
+pengiriman, pembayaran, riwayat pesanan, dan invoice.
+
+## Menjalankan aplikasi
+
+1. Pasang dependensi Flutter dengan `flutter pub get`.
+2. Jalankan Apache dan MySQL melalui XAMPP. Salin atau tautkan folder
+   `warung_madura_api` ke `C:\xampp\htdocs\warung_madura_api`.
+3. Buat database baru dengan mengimpor `migrations/000_warung_madura_core.sql`
+   melalui phpMyAdmin. Untuk memindahkan data dari database ATK lama, jalankan
+   `migrations/002_migrate_atk_database.sql`, cocokkan jumlah baris pada kedua
+   database, lalu hapus database lama hanya setelah datanya terverifikasi.
+   Konfigurasi koneksi database berada di
+   `warung_madura_api/config/database.php`. Belum ada akun bawaan; daftar akun
+   dari aplikasi sebelum mencoba login.
+4. Jalankan aplikasi dengan alamat API yang sesuai:
+
+   ```powershell
+   flutter run --dart-define=API_BASE=http://localhost/warung_madura_api
+   ```
+
+   Untuk emulator Android, gunakan `http://10.0.2.2/warung_madura_api`. Untuk
+   perangkat fisik, gunakan alamat IP komputer yang menjalankan PHP API.
+5. Tambahkan produk ke database/API dengan kategori `Sembako`, `Makanan`,
+   `Minuman`, atau `Rumah Tangga` agar produk tampil pada kategori beranda.
+
+Konfigurasi lokal pembayaran dan rahasia API tidak disertakan dalam arsip;
+buat konfigurasi lokal sendiri sebelum mengaktifkan pembayaran.
